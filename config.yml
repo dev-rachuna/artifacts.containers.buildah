@@ -1,0 +1,54 @@
+---
+base_image: ubuntu:26.04
+
+labels:
+  maintainer: "Maciej Rachuna <rachuna.maciej@gmail.com>"
+  description: Kontener z narzędziem Buildah, wykorzystywany w procesach budowania kontenerów w środowisku GitLab CI.
+  image_source: "https://gitlab.com/dev.rachuna/artifacts/containers/buildah"
+
+env:
+  DEBIAN_FRONTEND: noninteractive
+  TF_IN_AUTOMATION: "true"
+  LANG: C.UTF-8
+
+before_build_commands: []
+
+packages:
+  - bash
+  - buildah
+  - curl
+  - fuse-overlayfs
+  - git
+  - gzip
+  - gnupg2
+  - iproute2
+  - iputils-ping
+  - jq
+  - dnsutils
+  - libssl3
+  - lsb-release
+  - openssh-client
+  - ca-certificates
+  - gnupg
+  - slirp4netns
+  - uidmap
+  - sudo
+  - software-properties-common
+  - yq
+  - zip
+
+
+custom_repos: []
+
+extra_commands:
+  - buildah --version
+  - yq --version
+  - jq --version
+  - git --version
+
+copy: []
+
+user: null
+
+entrypoint: null
+cmd: "/bin/bash"
