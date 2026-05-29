@@ -1,0 +1,8 @@
+![GitLab Stars](https://img.shields.io/gitlab/stars/dev.rachuna/artifacts/containers/buildah)
+![GitLab Forks](https://img.shields.io/gitlab/forks/dev.rachuna/artifacts/containers/buildah)
+![Repository Type](https://img.shields.io/badge/Repository%20type-image%20builder-yellow)
+![GitLab Release](https://img.shields.io/gitlab/v/release/dev.rachuna/artifacts/containers/buildah)
+![Gitlab Pipeline Status](https://img.shields.io/gitlab/pipeline-status/dev.rachuna/artifacts/containers/buildah)
+![GitLab Issues](https://img.shields.io/gitlab/issues/open/dev.rachuna/artifacts/containers/buildah)
+![GitLab Merge Requests](https://img.shields.io/gitlab/merge-requests/open/dev.rachuna/artifacts/containers/buildah)
+![GitLab Contributors](https://img.shields.io/gitlab/contributors/dev.rachuna/artifacts/containers/buildah)
