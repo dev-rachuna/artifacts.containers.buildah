@@ -1,5 +1,5 @@
 ---
-base_image: ubuntu:26.04
+base_image: ubuntu:24.04
 
 labels:
   maintainer: "Maciej Rachuna <rachuna.maciej@gmail.com>"
@@ -11,7 +11,9 @@ env:
   TF_IN_AUTOMATION: "true"
   LANG: C.UTF-8
 
-before_build_commands: []
+before_build_commands:
+  ## removal of default user 'ubuntu'
+  - chmod +x bin/removal_default_user
 
 packages:
   - bash
@@ -41,12 +43,15 @@ packages:
 custom_repos: []
 
 extra_commands:
+  - ./tmp/removal_default_user
   - buildah --version
   - yq --version
   - jq --version
   - git --version
 
-copy: []
+copy:
+  - source: bin/removal_default_user
+    destination: /tmp/removal_default_user
 
 user: null
 
