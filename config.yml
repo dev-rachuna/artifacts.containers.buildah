@@ -12,8 +12,8 @@ env:
   LANG: C.UTF-8
 
 before_build_commands:
-  ## removal of default user 'ubuntu'
-  - chmod +x bin/removal_default_user
+  ## add execute permissions to scripts
+  - chmod +x bin/*
 
 packages:
   - bash
@@ -42,16 +42,12 @@ packages:
 
 custom_repos: []
 
-extra_commands:
-  - ./tmp/removal_default_user
-  - buildah --version
-  - yq --version
-  - jq --version
-  - git --version
-
 copy:
-  - source: bin/removal_default_user
-    destination: /tmp/removal_default_user
+  - source: bin
+    destination: /tmp/bin
+
+extra_commands:
+  - find /tmp/bin -maxdepth 1 -type f -executable -exec {} \;
 
 user: null
 
